@@ -29,7 +29,7 @@ O [Mole Game](https://github.com/iProHugoo/iftm-mole-game) roda no navegador e p
 | Spring Boot 2.4 | Sobe o servidor e organiza a aplicação |
 | Spring Data JPA | Liga as classes às tabelas e faz as consultas |
 | MySQL | Banco de dados |
-| Swagger (springfox) | Descrição das rotas, em JSON |
+| Swagger (springfox) | Documentação e testes das rotas no navegador |
 
 ## Rotas
 
@@ -74,16 +74,15 @@ São duas tabelas: jogadores e pontuações. Um jogador pode ter várias pontua�
    ./mvnw spring-boot:run
    ```
 
-3. Abra `http://localhost:8080/usuario` para conferir: a resposta começa como uma lista vazia. A descrição de todas as rotas fica em `http://localhost:8080/v2/api-docs`.
+3. Abra `http://localhost:8080/swagger-ui.html` para ver e testar as rotas.
 4. Para jogar com ela, aponte o [Mole Game](https://github.com/iProHugoo/iftm-mole-game) para `http://localhost:8080`.
 
 ## Limitações
 
 Foi um dos meus primeiros projetos de servidor, e estes pontos eu faria diferente hoje:
 
-- A senha do jogador é guardada sem proteção, e tanto a lista de jogadores quanto o ranking a devolvem. O certo é guardar só o hash e conferir no servidor. Não use uma senha de verdade.
+- A senha do jogador é guardada sem proteção, e a lista de jogadores a devolve, porque o jogo confere o login no navegador. O certo é guardar só o hash e conferir no servidor. Não use uma senha de verdade.
 - Não há controle de acesso: qualquer um pode enviar uma pontuação.
-- A página do Swagger (`/swagger-ui.html`) não abre: a configuração do CORS usa `@EnableWebMvc`, que desliga as páginas prontas do Spring Boot.
 
 ## Autor
 

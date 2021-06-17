@@ -8,6 +8,8 @@ import javax.persistence.GenerationType;
 import javax.persistence.Id;
 import javax.persistence.ManyToOne;
 
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
+
 import lombok.Data;
 
 @Entity
@@ -22,6 +24,8 @@ public class Ranking implements Serializable {
 	private Integer pontuacao;
 	private String nivel;
 
+	// A senha do jogador não sai na resposta do ranking
+	@JsonIgnoreProperties("pwd")
 	@ManyToOne
 	private Usuario usuario;
 }
